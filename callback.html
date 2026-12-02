@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đang chuyển hướng về CreatorHub Console...</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+    .box { max-width: 460px; background: #1e293b; border: 1px solid #06b6d4; border-radius: 16px; padding: 28px; text-align: center; }
+    .btn { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 10px; background: #06b6d4; color: #0f172a; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Đang hoàn tất kết nối TikTok OAuth2...</h2>
+    <p id="msg">Đang chuyển mã xác thực về CreatorHub Local Console (127.0.0.1:18989).</p>
+    <a id="fallback" class="btn" href="http://127.0.0.1:18989/">Quay lại CreatorHub Console</a>
+  </div>
+  <script>
+    (function () {
+      var target = 'http://127.0.0.1:18989/api/oauth/tiktok/callback' + window.location.search;
+      var btn = document.getElementById('fallback');
+      btn.href = target;
+      if (window.location.search) {
+        window.location.replace(target);
+      } else {
+        document.getElementById('msg').textContent = 'Không thấy tham số ủy quyền từ TikTok. Hãy bấm nút bên dưới để quay lại ứng dụng.';
+      }
+    })();
+  </script>
+</body>
+</html>
